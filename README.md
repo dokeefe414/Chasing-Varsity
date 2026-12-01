@@ -4,7 +4,21 @@
 
 **Click to play — no download or installation.** Created by **Daniel O’Keefe**. Train your rookie, build a cross-country team, and race from Pine Hollow to Varsity Nationals. Original cartoon artwork, keyboard and touch controls, and automatic browser saves.
 
-## Trail choices & training flow — new in 1.4.0
+## Room to race — new in 1.5.0
+
+- **A clearer, more natural pack:** opponents look for safe adjacent passing lanes, pay energy to move, and settle before changing again. Pack teammates hold staggered positions and release after 65% distance. Compact position bibs and a larger gold captain marker keep the action readable without changing anyone's actual position.
+- **Smarter Elite and Legends fields:** runners budget effort for the remaining terrain and save for a finishing kick. Teammates use the same kick and energy rules. Late-game difficulty comes from racing decisions; the old circuit speed multiplier is removed.
+- **A stronger finish:** the camera closes in over the final 260 m, spectators cheer with optional sound, and the finish stays on screen briefly before the field speeds up. Results lead with team and individual placing, then real finish margins to three decimals.
+- **Training that grows with you:** all six games have Familiar, Mixed rhythm and Race ready sets. Bronze opens Mixed; 80% in Mixed opens Race ready. Optional quality/combo goals pay once per new set. Bests are separate by pattern and difficulty, and Retry preserves your choice.
+- **A useful feedback loop:** More now includes a Field guide and local playtest feedback. Rate fun, clarity and difficulty, add a note, and export it to share. Nothing is uploaded automatically.
+
+**Verified:** 201 passing tests, both 18-meet campaign checks, 27 late-circuit strategy runs, all 24 new workout combinations, and desktop/portrait/landscape browser checks. Independent human and physical-phone playtesting is still pending.
+
+[Mechanics and implementation](docs/V15-DESIGN.md) · [Verification and balance results](docs/V15-PLAYTEST.md) · [Player playtest guide](docs/PLAYER-PLAYTEST.md)
+
+The release notes below describe earlier versions. The How to play, Saves and development sections describe the current game.
+
+## Trail choices & training flow — 1.4.0
 
 - **Twelve named course forks:** choose muddy creek cuts, steep ridge cuts or dry loops. Shortcuts trade distance for terrain and energy costs; AI runners decide independently. Scout estimates before racing and review your choices afterward.
 - **Five recognizable rival habits:** early attacks, measured responses, hill attacks, second-half builds and finishing kicks. Attacks warn before spending energy and can cancel when conditions change.
@@ -116,18 +130,18 @@ Ghosts and previous split comparisons are separated by weather, course, mode, an
 - **Three training minigames:** sprint timing with Perfect hits and combos; a moving endurance target; increasingly fast roots and rocks to jump. Sessions last 20 seconds after a countdown, and personal-best quality scores are saved.
 - **Interactive races:** a starting countdown, effort controls, energy management, position-change feedback, a final-stretch cue, and one finishing kick. Full results show every finisher and arcade elapsed time.
 - **Six distinct courses:** meadows, a lakeside course, woodland, mountain ridges, autumn trails, and a championship stadium. Route previews show grass, climbs, descents, mud, and the finishing track. Terrain affects speed; strength helps on climbs and in mud.
-- **Team building:** start with four teammates plus your runner. Recruit specialists, develop a seven-runner roster, and compete against three other teams in fields of 26–28 runners.
+- **Team building:** start with four teammates plus your runner. Recruit six specialists, choose four to six teammates from your bench, and compete against three other teams in fields of 26–28 runners.
 - **Progression:** finish top three in an individual race or win a team meet to unlock the next course. Coins come from training and racing and pay for recruits, team workouts, and cosmetic singlets.
 
 ## Clearer team races
 
-The captain has a gold YOU marker and moves between three physical racing lanes. Nearby opponents use those same lanes with spacing checks, and runners outside the camera are no longer pinned to its edges. Overlapping sprites are omitted from the main view, but **every runner still races and scores normally**. The pack map tracks the full field, including runners not drawn nearby.
+The captain has a gold ring and ★ YOU marker and moves between three physical racing lanes. Nearby runners have compact position bibs; green bibs identify teammates. Opponents choose safe adjacent passing lanes, and pack teammates spread into staggered positions. Runners outside the camera are not pinned to its edges. Crowded sprites are omitted from the main view, but **every runner still races and scores normally**. The pack map tracks the full field, including runners not drawn nearby.
 
 A compact standings strip shows your position, the distance to the runner ahead, and your current team-score estimate. Team scores are provisional until everyone finishes. Low-energy and kick-ready messages make pacing easier to follow. Results include quick Race again / Train again buttons. Touch controls prevent long-press selection and use compact, consistent button rows on phones.
 
 ## How to play
 
-Choose a sign in camp to train, **Race** to select a course and individual/team mode, or **Team** to manage your roster. The course menu compares your rating with the field as a rough readiness guide. Specialization and pacing still matter.
+Choose a sign in camp or **Train** to practice, **Race** to select a course and individual/team mode, or **More → Clubhouse** to manage your roster. Camp also has signs for the Clubhouse, Season board and Trophy shelf. The course menu compares your rating with the field as a rough readiness guide. Specialization and pacing still matter. **More → Field guide** explains passing, energy and scoring.
 
 | Activity | Keyboard | Mouse / touch |
 | --- | --- | --- |
@@ -141,13 +155,17 @@ Choose a sign in camp to train, **Race** to select a course and individual/team 
 | Hill training | Space to jump | Tap jump button |
 | Pause | P | Pause / Resume |
 
-The finishing kick lasts five seconds, is available once per race in the final 20%, and requires at least 20% energy to start. Pushing constantly drains energy; below 18%, fatigue reduces speed. The game pauses when the tab loses focus. After you finish, the remaining field runs at accelerated speed before results appear. These are short arcade races, not realistic race-time predictions.
+The finishing kick lasts five seconds, is available once per race in the final 20%, and requires at least 20% energy to start. Pushing constantly drains energy; below 18%, fatigue reduces speed. The game pauses when the tab loses focus. After you finish, the camera holds the moment for 1.8 simulation seconds before the remaining field runs at accelerated speed. Results show both team and captain placing, plus actual line-crossing margins. These are short arcade races, not realistic race-time predictions.
 
 ### Training and team development
 
 A completed session gives 3–10 base points in its chosen stat and 12–35 base coins according to quality. Switching disciplines at 55% quality or better adds two points and five coins while the trained stat is below 100, with stats capped at 100. Teammates receive 65% of that session's nominal stat gain. Personal bests track quality, not the number of attempts. Unfinished activities do not earn rewards.
 
-There are six recruitable specialists. When the roster has seven runners including you, recruiting replaces the lowest-rated teammate after confirmation. Each prospect can be recruited once per season. A team workout costs 60 coins and gives every teammate +5 in all three stats, capped at 100; it does not raise the captain's stats.
+There are six recruitable specialists, alongside the four original teammates. Recruiting adds to the bench; it does not replace a teammate. Select four to six teammates to race alongside your captain. Each prospect can be recruited once in the current save. A team workout costs 60 coins and gives every teammate, including the bench, +5 in all three stats, capped at 100; it does not raise the captain's stats.
+
+All six games have three selectable patterns under **Train → New patterns & optional skill goals**. Earn bronze in a game to open Mixed rhythm, then reach 80% in Mixed to open Race ready. Pattern and Standard/Challenge/Expert difficulty are separate choices. Optional goals require 75% quality and the displayed combo; each new pattern pays 25 coins once per game, shared across difficulties. Familiar practice stays available. Retry keeps the same pattern, difficulty and goal, and personal bests are stored separately for each combination.
+
+Team plans control your teammates while you control the captain. Patient builds after halfway; Pack holds staggered positions and releases after 65%; Aggressive spends reserves early. In Elite and Legends, teammates also budget remaining energy and use a finishing kick. Try a different plan when your team struggles: maximum stats do not guarantee a win.
 
 ### Cross-country scoring
 
@@ -156,6 +174,10 @@ Each team's first five finishers score their overall places. Lowest total wins. 
 ## Saves
 
 Your runner, coins, outfits, unlocked courses, personal bests, recruits, teammate development, team records, chapter stars, rival records, achievements, recent race history, team plans, last training discipline, and previous split comparisons save automatically in this browser. Existing saves migrate without losing the original runner's progress. Saves do not automatically sync across devices; export a backup and import it to transfer progress. Clearing site data removes the local save. Career results, ribbons, practice completion, and recorded ghosts are included. If storage is unavailable, play continues for the session with a warning. **More → Your locker → Save data** contains a confirmed season reset.
+
+The v1.5 save also includes pattern selections, pattern bests, optional goal rewards and local feedback. New ghosts/splits use a separate v1.5 rules key, so older records remain saved without being compared against changed race physics.
+
+**More → Leave playtest feedback** and the race result's feedback button save up to ten local reports. Export downloads `chasing-varsity-feedback-v1.5.json`; share it manually if you want the developer to receive it. The export includes ratings, notes, version and short activity context, without your runner name or full save. Normal save backups include feedback because it is part of your local progress.
 
 ## Optional local development
 
@@ -169,9 +191,16 @@ Open `http://localhost:3000`. No npm dependencies are required. Google Fonts is 
 
 ```sh
 npm test
+npm run balance
+npm run late-check
+npm run opening-check
+npm run training-check
+npm run scenarios
 ```
 
-The 160 tests cover original rules, legacy/new saves, recruiting, stat caps, team displacement and tie-breaking, race simulations on all six courses, fatigue, full controller flows, pause/countdown, kick eligibility, rewards occurring once, rival strategies, chapter challenges, cosmetic unlocks, tutorial progression, championship recaps, physical passing, drafting, surge reactions, fork tradeoffs, team plans, telemetry, split persistence, and fixed-step simulation. Additional race-day tests cover weather effects, attack warnings, chemistry eligibility and caps, weather-isolated save records, replay immutability, hard-circuit balance, and frame timing. Controller tests use a minimal DOM to test game state; they complement rather than replace visual browser checks.
+The 201 tests cover original rules, legacy/new saves, recruiting, stat caps, team displacement and tie-breaking, race simulations on all six courses, fatigue, full controller flows, pause/countdown, kick eligibility, rewards occurring once, rival strategies, chapter challenges, cosmetic unlocks, tutorial progression, championship recaps, physical passing, drafting, surge reactions, fork tradeoffs, team plans, telemetry, split persistence, and fixed-step simulation. Race-day tests cover weather, attack warnings, chemistry, isolated records and replay immutability. The v1.5 cases add passing reservations, equal-position separation, pack release, late-circuit energy/kicks, finish projection/margins, bounded feedback, save transfer, and every new pattern/difficulty combination. Controller tests use a minimal DOM; they complement visual browser checks.
+
+`late-check` compares three plans on three Legends courses at three squad ratings with the same captain controller. `balance` simulates both 18-meet campaigns. These establish completion and strategy consequences, not human enjoyment or expected playtime. See [the v1.5 report](docs/V15-PLAYTEST.md) for methodology and limits. With the dev server running, `/__qa/mobile` provides 390 × 844 and 844 × 390 CSS frames; it is not included in hosted game assets.
 
 ### Source guide
 
@@ -191,11 +220,20 @@ The 160 tests cover original rules, legacy/new saves, recruiting, stat caps, tea
 | `career.js` / `career.css` | Season calendar, guided tactical practice, ghost rendering, and import/export UI |
 | `raceday-engine.js` | Forecasts, course variants, rival attack timing, partnerships, specialties, and recorded replay data |
 | `raceday.js` / `raceday.css` | Forecast selection, team chemistry, expressive poses, podiums, replay controls, and phone polish |
+| `adventure-engine.js` / `adventure.js` / `adventure.css` | Training profiles, fixed-stat race moments, course scenery and race camera |
+| `varsity-engine.js` / `varsity.js` / `varsity.css` | Lineup and bench, first-year progression, alternate drills and retry |
+| `polish-engine.js` / `polish.js` / `polish.css` | Training/race cues, finish presentation and compact activity layout |
+| `competition-engine.js` / `competition.js` / `competition.css` | Rivalry history, start-line briefing, team plans and championship recap |
+| `camp-engine.js` / `camp-life.js` / `camp-life.css` | Mastery, growing camp, teammate goals and optional race objectives |
 | `trail-engine.js` | Route physics, rival habits and mode-specific training records |
 | `trail.js` / `trail.css` | Fork scouting, camp destinations, training feedback and compact results |
+| `finishline-engine.js` | Pack movement, late-circuit decisions, finish evidence, training patterns and local feedback rules |
+| `finishline.js` / `finishline.css` | Pattern picker, finish crowd/results, field guide and feedback form |
 | `style.css` | Base responsive styles |
 | `dev.js` | Dependency-free local development server |
 | `tests/` | Rule and complete controller-flow regression tests |
+| `scripts/` | Reproducible campaign, late-circuit, opening, training and scenario reports |
+| `docs/V15-DESIGN.md` / `docs/V15-PLAYTEST.md` | Current mechanics, reproduction steps, results and verification limits |
 
 The season layer extends the original game and reuses its save key. The public game is hosted separately from GitHub; repository commits alone do not update that hosted deployment.
 

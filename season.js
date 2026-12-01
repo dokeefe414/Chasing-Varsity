@@ -41,7 +41,7 @@ function finishRace(a){const ordered=[...a.runners].sort((x,y)=>x.finish-y.finis
 update=function(dt){const a=activity;if(!a||a.paused||a.done)return;
   if(a.countdown>0){a.countdown=Math.max(0,a.countdown-dt);if(a.countdown===0){feedback(a,'GO!');a.held=false;}return;}
   if(a.type==='race'){
-    const p=a.runners[0],m=E.meets[a.index];a.minimumEnergy=Math.min(a.minimumEnergy??100,p.energy);const stepDt=dt*(p.finish!==null?6:1);
+    const p=a.runners[0],m=E.meets[a.index];a.minimumEnergy=Math.min(a.minimumEnergy??100,p.energy);const stepDt=dt*(p.finish!==null&&a.t-p.finish>1.8?6:1);
     CVRacecraft.advance(a,stepDt);
     a.minimumEnergy=Math.min(a.minimumEnergy??100,p.energy);const place=1+a.runners.filter(r=>!r.player&&(r.distance>p.distance||(r.finish!==null&&(p.finish===null||r.finish<p.finish)))).length;
     if(a.lastPlace!==null&&place<a.lastPlace&&p.finish===null)feedback(a,'MOVED UP TO '+ordinal(place).toUpperCase()+'!');a.lastPlace=place;
@@ -97,7 +97,7 @@ draw=function(){const a=activity;if(!a)return;const canvas=$('game');const heigh
     runner(c,230,370-Math.sin(a.jump/.85*Math.PI)*85,state.color,a.t*12,1.2);
     if(a.index<2){const {duration,zone,width}=CVAdventure.profile(a),pos=a.index===0?a.beatT/duration:a.effort;panel(c,360,140,620,52);c.fillStyle='#f4c257';c.fillRect(370+600*(zone-width/2),145,600*width,42);c.fillStyle='#fff1af';c.fillRect(370+600*(zone-width*.19),145,600*width*.38,42);c.fillStyle=a.hit&&a.index===0?'#8aa7a1':'#25516b';c.fillRect(370+600*E.clamp(pos,0,1)-5,133,10,66);if(a.index===0)textCanvas(c,'HIT THE CENTER FOR PERFECT',670,116,20,'#2c6277','center');}
     else for(const o of a.obstacles){if(o.tall){oval(c,o.x+12,351,20,22,'#88969c','#596a75');oval(c,o.x+8,340,7,5,'#b9c7c7');}else{c.fillStyle='#795032';c.fillRect(o.x,350,32,20);c.strokeStyle='#b2804e';c.lineWidth=4;c.beginPath();c.moveTo(o.x-5,366);c.lineTo(o.x+18,345);c.lineTo(o.x+34,366);c.stroke();}}
-    panel(c,30,24,215,55);textCanvas(c,'BEST '+state.season.bestTraining[training[a.index].key]+'%',48,49,14);textCanvas(c,'COMBO '+a.combo+'×',48,68,15);$('hud-left').textContent=Math.max(0,Math.ceil(20-a.t))+' seconds remaining';$('hud-right').textContent=a.index===1?'In rhythm: '+a.cleanTime.toFixed(1)+'s':'Clean hits: '+a.score.toFixed(a.index===0?1:0);
+    panel(c,30,24,215,55);textCanvas(c,'SET BEST '+CVFinishline.trainingBest(state,a)+'%',48,49,14);textCanvas(c,'COMBO '+a.combo+'×',48,68,15);$('hud-left').textContent=Math.max(0,Math.ceil(20-a.t))+' seconds remaining';$('hud-right').textContent=a.index===1?'In rhythm: '+a.cleanTime.toFixed(1)+'s':'Clean hits: '+a.score.toFixed(a.index===0?1:0);
   }
   if(a.feedbackUntil>a.t&&a.countdown<=0){panel(c,330,157,440,43,'#2c5973');textCanvas(c,a.feedback,550,186,24,a.feedbackGood?'#fff4a7':'#fff7ed','center');c.strokeStyle='#5d783c';}
   if(a.countdown>0||a.paused){c.fillStyle='#153c6480';c.fillRect(0,0,1100,height);textCanvas(c,a.paused?'TAKE A BREATH':String(Math.ceil(a.countdown)),550,230,a.paused?38:92,'#fff3bd','center');textCanvas(c,a.paused?'Press P or Resume to continue':'ON YOUR MARKS…',550,280,19,'#fff','center');}
@@ -105,7 +105,7 @@ draw=function(){const a=activity;if(!a)return;const canvas=$('game');const heigh
 // A new activity clears the previous results layout without disturbing the saved season.
 const oldOpen=openActivity;openActivity=function(label,title){oldOpen(label,title);$('result').classList.remove('race-result');};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mode){meetMode=b.dataset.mode;render();}if(b.dataset.recruit){const r=S.recruits.find(r=>r.id===b.dataset.recruit);if(S.recruit(state,b.dataset.recruit)){save();render();notice(r.name+' joined Camp Varsity!');}}if(b.hasAttribute('data-team-workout')&&S.workout(state)){save();render();notice('Team workout complete! +5 to every teammate stat.');}});
-document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='k'&&!e.repeat&&!/INPUT|TEXTAREA/.test(e.target.tagName))kick();});
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='k'&&!e.repeat&&!$('journey-dialog')?.open&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))kick();});
 // Save migration preserves version-1 stats, coins and unlocks, adding a starter scoring team.
 save();render();
 

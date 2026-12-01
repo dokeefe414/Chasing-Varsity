@@ -1,0 +1,245 @@
+[
+  {
+    "rating": 88,
+    "course": "Pine Hollow Fun Run",
+    "rows": [
+      {
+        "plan": "patient",
+        "rank": 4,
+        "score": 110,
+        "captainSeconds": 22.9,
+        "blockedSeconds": 0.2
+      },
+      {
+        "plan": "pack",
+        "rank": 4,
+        "score": 102,
+        "captainSeconds": 22.9,
+        "blockedSeconds": 7.2
+      },
+      {
+        "plan": "attack",
+        "rank": 4,
+        "score": 105,
+        "captainSeconds": 22.9,
+        "blockedSeconds": 0.2
+      }
+    ]
+  },
+  {
+    "rating": 88,
+    "course": "District Championship",
+    "rows": [
+      {
+        "plan": "patient",
+        "rank": 4,
+        "score": 104,
+        "captainSeconds": 58.4,
+        "blockedSeconds": 0.2
+      },
+      {
+        "plan": "pack",
+        "rank": 4,
+        "score": 98,
+        "captainSeconds": 58.5,
+        "blockedSeconds": 18.4
+      },
+      {
+        "plan": "attack",
+        "rank": 4,
+        "score": 115,
+        "captainSeconds": 58.9,
+        "blockedSeconds": 7.6
+      }
+    ]
+  },
+  {
+    "rating": 88,
+    "course": "Varsity Nationals",
+    "rows": [
+      {
+        "plan": "patient",
+        "rank": 4,
+        "score": 98,
+        "captainSeconds": 73.1,
+        "blockedSeconds": 0.2
+      },
+      {
+        "plan": "pack",
+        "rank": 4,
+        "score": 108,
+        "captainSeconds": 73,
+        "blockedSeconds": 0.2
+      },
+      {
+        "plan": "attack",
+        "rank": 2,
+        "score": 45,
+        "captainSeconds": 72.4,
+        "blockedSeconds": 0.2
+      }
+    ]
+  },
+  {
+    "rating": 94,
+    "course": "Pine Hollow Fun Run",
+    "rows": [
+      {
+        "plan": "patient",
+        "rank": 4,
+        "score": 108,
+        "captainSeconds": 22.3,
+        "blockedSeconds": 0.3
+      },
+      {
+        "plan": "pack",
+        "rank": 4,
+        "score": 99,
+        "captainSeconds": 22.3,
+        "blockedSeconds": 7.1
+      },
+      {
+        "plan": "attack",
+        "rank": 2,
+        "score": 63,
+        "captainSeconds": 22.5,
+        "blockedSeconds": 0.4
+      }
+    ]
+  },
+  {
+    "rating": 94,
+    "course": "District Championship",
+    "rows": [
+      {
+        "plan": "patient",
+        "rank": 4,
+        "score": 93,
+        "captainSeconds": 56.5,
+        "blockedSeconds": 4.5
+      },
+      {
+        "plan": "pack",
+        "rank": 4,
+        "score": 93,
+        "captainSeconds": 56.6,
+        "blockedSeconds": 17.4
+      },
+      {
+        "plan": "attack",
+        "rank": 3,
+        "score": 72,
+        "captainSeconds": 56.7,
+        "blockedSeconds": 16.2
+      }
+    ]
+  },
+  {
+    "rating": 94,
+    "course": "Varsity Nationals",
+    "rows": [
+      {
+        "plan": "patient",
+        "rank": 4,
+        "score": 77,
+        "captainSeconds": 69.7,
+        "blockedSeconds": 0.3
+      },
+      {
+        "plan": "pack",
+        "rank": 4,
+        "score": 68,
+        "captainSeconds": 69.7,
+        "blockedSeconds": 1
+      },
+      {
+        "plan": "attack",
+        "rank": 1,
+        "score": 40,
+        "captainSeconds": 69.7,
+        "blockedSeconds": 0.3
+      }
+    ]
+  },
+  {
+    "rating": 100,
+    "course": "Pine Hollow Fun Run",
+    "rows": [
+      {
+        "plan": "patient",
+        "rank": 4,
+        "score": 107,
+        "captainSeconds": 21.9,
+        "blockedSeconds": 1.4
+      },
+      {
+        "plan": "pack",
+        "rank": 4,
+        "score": 99,
+        "captainSeconds": 21.8,
+        "blockedSeconds": 5.3
+      },
+      {
+        "plan": "attack",
+        "rank": 2,
+        "score": 43,
+        "captainSeconds": 21.7,
+        "blockedSeconds": 0.4
+      }
+    ]
+  },
+  {
+    "rating": 100,
+    "course": "District Championship",
+    "rows": [
+      {
+        "plan": "patient",
+        "rank": 4,
+        "score": 78,
+        "captainSeconds": 53.9,
+        "blockedSeconds": 2.3
+      },
+      {
+        "plan": "pack",
+        "rank": 4,
+        "score": 82,
+        "captainSeconds": 54.6,
+        "blockedSeconds": 6.8
+      },
+      {
+        "plan": "attack",
+        "rank": 1,
+        "score": 28,
+        "captainSeconds": 55.2,
+        "blockedSeconds": 14.4
+      }
+    ]
+  },
+  {
+    "rating": 100,
+    "course": "Varsity Nationals",
+    "rows": [
+      {
+        "plan": "patient",
+        "rank": 1,
+        "score": 15,
+        "captainSeconds": 67.1,
+        "blockedSeconds": 0
+      },
+      {
+        "plan": "pack",
+        "rank": 2,
+        "score": 43,
+        "captainSeconds": 68,
+        "blockedSeconds": 18.7
+      },
+      {
+        "plan": "attack",
+        "rank": 1,
+        "score": 18,
+        "captainSeconds": 67.1,
+        "blockedSeconds": 0
+      }
+    ]
+  }
+]

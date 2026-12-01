@@ -1,4 +1,8 @@
-# v0.8 balance checks
+# Balance checks
+
+Current release: [v1.5 verification, campaign results and strategy comparison](V15-PLAYTEST.md). Run `npm run balance` and `npm run late-check` for current behavior. The historical table below describes v0.8, not the current implementation. The v1.5 controller prioritizes recruits before paid team workouts; session counts are not a controlled comparison across releases.
+
+## Historical v0.8 results
 
 Run `npm run balance` to reproduce the deterministic campaign report. Run `npm test` for regression coverage.
 
